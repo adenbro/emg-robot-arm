@@ -14,6 +14,20 @@ electrodes -> MyoWare 2.0 sensor -> Link Shield -> 3.5 mm TRS cable -> Arduino S
 - **Arduino Shield** (one total, takes up to 6 sensors) is the receiving end. It's built for the Arduino Uno footprint, which the ESP32-S3 DevKit is not, but it ships with headers soldered, so you run jumper wires from its A0..A5 / 3.3 V / GND pins to the ESP32. **Set its power jumper to 3.3 V** (default is 5 V) so the sensor output can't exceed the ESP32 ADC's input range.
 - The **Cable Shield** in the original plan does something different: it lets the electrodes sit away from the sensor on a 3-lead cable. You don't need it to start. Skip it unless the sensor is uncomfortable on your arm.
 
+## Staged plan (31 Mar 2027 schedule, chosen 30 Nov 2026)
+
+Aden already owns a **Digilent Analog Discovery 2** (14-bit 2-ch scope, waveform generator, ±5 V supplies, logic analyser), so no scope is needed and Phase 1 can start on the AD2 before the ESP32 arrives. Keep the laptop on battery whenever the AD2 or ESP32 is connected to electrodes (R-11).
+
+| When | What | Where | Approx. |
+| --- | --- | --- | --- |
+| This week | Channel 1: MyoWare + Link Shield + TRS cable + Arduino Shield (items 1-4, x1) | Little Bird | $145 |
+| This week | 3 packs 24 mm electrodes + BB830 breadboard (items 5, 7) | Core (same order as the soldering kit) | $62 |
+| By ~15 Dec | 2x ESP32-S3-DevKitC-1 (item 6) | Mouser AU | ~$51 + shipping if under $60 |
+| Christmas | Soldering kit, see `tools-soldering.md` | Core | ~$170 |
+| Early Jan | Channel 2: MyoWare + Link Shield + TRS cable | Little Bird | $120 |
+
+Channel 2 can wait because the 31 Jan gripper demo only uses channel 1. Servos, battery, e-stop and fuse are planned in the timeline thread (PR #1).
+
 ## Order list
 
 | # | Part | Qty | Price each | Link | Notes |
