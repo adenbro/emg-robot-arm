@@ -61,3 +61,16 @@ Why: A measured comparison reads like a small study rather than a hobby build. N
 
 ## D-009  2026-11-30  Timeline
 Decision: EMG gripper demo by end of February 2027 (March checkpoint); v1.0 finished and filmed by June 2027. About 8 to 10 hours per week.
+
+## D-010  2026-11-30  Timeline pulled forward to 31 March 2027; own EMG board moves to v1.1
+Decision: v1.0 (full 4-axis arm, 2 MyoWare channels, all of R-01..R-13 and T-01..T-14, 3 test users) finished and filmed by 31 March 2027 instead of June. EMG gripper demo by 31 January instead of end of February. About 15 h/week Dec to Feb, about 8 h/week in March. The own 2-channel amplifier board moves out of v1.0 into v1.1 (April to June 2027). All v1.0 parts are ordered in the first week of December instead of February, so arm CAD and printing run alongside Phase 1. Supersedes D-009; changes the timing (not the intent) of D-003.
+Options considered: (A) this; (B) 3-axis v1.0 by end of February at about 20 h/week, no schedule margin; (C) stay at 8 to 10 h/week, v1.0 = gripper plus 1 joint by 31 March.
+Why: The June plan was about 270 hours. End of March leaves about 17 weeks, minus Christmas and the Geelong to Melbourne move. The custom board is the largest separable chunk (about 35 hours plus 2 to 3 weeks of fab and shipping, and I have no soldering setup yet), and the arm finishes on the MyoWare anyway. Dropping base rotation would save only about 6 to 10 hours. User testing is done 1 to 14 March, before the move.
+Consequences / what would make me revisit it: No slack in Phase 1. If T-01/T-02 have not passed by 17 January, fall back to option C scope (gripper plus 1 joint for v1.0) and record a new entry. About A$250 more spent in December. The board is still the main differentiator: it lands by June, not in v1.0.
+Links: D-003, D-009, README roadmap, purchasing/first-order.md, R-01, T-01, T-02.
+
+## D-011  2026-11-30  E-stop and battery fuse wired before the first powered servo test
+Decision: The hardware e-stop (R-09) and the battery fuse are wired into servo power before any servo is powered while electrodes are on a person. In the June plan this was Phase 4 (May); it is now Phase 2 (January), and T-10 is run on the gripper before the gripper demo.
+Why: Compressing the schedule means the servos arrive before the EMG chain is proven. Wiring the e-stop first keeps the controls for H-07 (cannot stop) and H-06 (battery short) in place from the first powered test, instead of retrofitting them. No new hazard is added; this lowers risk.
+Revisit if: never, for any version.
+Links: R-09, R-11, H-06, H-07, T-10, D-006.

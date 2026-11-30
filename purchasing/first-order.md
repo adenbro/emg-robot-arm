@@ -31,7 +31,9 @@ electrodes -> MyoWare 2.0 sensor -> Link Shield -> 3.5 mm TRS cable -> Arduino S
 - **1 channel now** (items 1-4 x1, 30 electrodes, ESP32, sundries): about **$255** with Core electrodes, or about $225 with the DFRobot ones.
 - **2 channels now**: about **$375**.
 
-Honest note: the plan's "cheaper start, about A$130" figure didn't include the Link Shield, Arduino Shield and cable, which you need to get the signal to an ESP32 without soldering. My recommendation is to **buy 1 channel now** and the second MyoWare + Link Shield + cable in January (Phase 1 weeks 5 to 6), once you've confirmed the signal chain works. Both shops are in Sydney, so one order from each (or everything from Little Bird if the ESP32 is in stock there) keeps shipping down.
+**Update 30 Nov 2026 (D-010): buy 2 channels now.** With Phase 1 now ending 10 January, the second channel is needed in late December, when shipping is slow and shops close. Ordering both now costs about $120 more up front.
+
+Original note (superseded): the plan's "cheaper start, about A$130" figure didn't include the Link Shield, Arduino Shield and cable, which you need to get the signal to an ESP32 without soldering. My recommendation was to **buy 1 channel now** and the second MyoWare + Link Shield + cable in January (Phase 1 weeks 5 to 6), once you've confirmed the signal chain works. Both shops are in Sydney, so one order from each (or everything from Little Bird if the ESP32 is in stock there) keeps shipping down.
 
 ## Things to check before you pay
 
@@ -39,6 +41,18 @@ Honest note: the plan's "cheaper start, about A$130" figure didn't include the L
 - Whether the DevKit ships with headers soldered (not stated on the page). If not, you'll need a soldering iron or a board with headers already fitted. The plan says no soldering in week 1, so prefer one with headers.
 - Electrodes are not medical devices (the Core page says so). Fine for a desk demonstrator; it's another reason the README says "not a prosthesis".
 
-## Later orders (not now)
+## Second order: actuators and power (now this week, D-010)
 
-Servos (STS3215 x4 + bus adapter), battery pack, buck converter, fuse, e-stop, LEDs/buzzer. Order these in February before Phase 2, after the gripper CAD fixes the servo count.
+Previously planned for February. Under the compressed timeline, order these in the first week of December, so they arrive before the Australia Post interstate Parcel Post cut-off on 21 December ([SBS, 8 Oct 2026](https://www.sbs.com.au/news/article/australia-post-christmas-cut-off-dates-2026/54hwr4304)).
+
+| Part | Qty | Price each | Link | Notes |
+| --- | --- | --- | --- | --- |
+| Feetech STS3215 smart servo (6 to 7.4 V version) | 4 (5 with a spare) | $33.55 | [Core Electronics](https://core-electronics.com.au/feetech-sts3215-smart-servo.html) | Read 30 Nov: "available with a lead time, dispatch Dec 10 to 16". 4 = about $134. A spare is worth it, since a servo failure in February would stall the schedule. |
+| Serial bus servo adapter board | 1 | not yet checked | | Core's servo page doesn't name one. Confirm it suits STS (TTL) servos and 3.3 V logic. |
+| 2S battery pack (fused output), buck converter for the servo rail, inline fuse | 1 lot | not yet checked | Jaycar / Core | **2S Li-ion is 8.4 V when full, above the STS3215's 7.4 V max.** The servo rail must go through the buck (set about 6.5 to 7 V) and be rated for 4 servos stalling at once (check the STS3215 stall current on the datasheet). |
+| Latching e-stop, rated for servo current | 1 | not yet checked | Jaycar | Wired first (D-011). |
+| LEDs, buzzer, connectors, heat-shrink | 1 lot | ~$20 to $30 | any | |
+
+Cheaper option (unchanged from D-005): MG996R + PCA9685 at about half the servo cost, but no load feedback, so grip force (T-09) would need an FSR.
+
+You will need a soldering iron or crimp tool for the battery, fuse and e-stop wiring by January.

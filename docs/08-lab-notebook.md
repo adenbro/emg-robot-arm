@@ -30,3 +30,10 @@ Next:
 - Edit requirement targets so they're mine; record any changes in the decision log.
 - Order MyoWare, electrodes, ESP32-S3 (see `purchasing/first-order.md`).
 - Run `analysis/emg_starter.py` on the public dataset and note what the envelope looks like.
+
+## 2026-11-30  (planning, timeline)
+Goal: Decide whether v1.0 can finish earlier than June.
+Did: Compared three compressed schedules and chose the one finishing 31 March 2027 (D-010). Moved the e-stop and fuse wiring to before the first powered servo test (D-011). Updated the README roadmap and the purchasing list.
+Result / data: README roadmap, D-010, D-011.
+What failed or surprised me: (fill in)
+Next: Place both orders this week (sensors + ESP32, then servos + power + e-stop).
