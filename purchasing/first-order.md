@@ -20,11 +20,11 @@ Aden already owns a **Digilent Analog Discovery 2** (14-bit 2-ch scope, waveform
 
 | When | What | Where | Approx. |
 | --- | --- | --- | --- |
-| This week | Channel 1: MyoWare + Link Shield + TRS cable + Arduino Shield (items 1-4, x1) | Little Bird | $145 |
-| This week | 3 packs 24 mm electrodes + BB830 breadboard (items 5, 7) | Core (same order as the soldering kit) | $62 |
-| By ~15 Dec | 2x ESP32-S3-DevKitC-1 (item 6) | Mouser AU | ~$51 + shipping if under $60 |
+| This week | Channel 1: MyoWare + Link Shield + Arduino Shield (items 1, 2, 4, x1) plus 2x ESP32 (item 6), one order | Mouser AU | ~$157 inc GST, free shipping. Arduino Shield is backordered to about 16 Dec; Phase 1 starts on the AD2 meanwhile |
+| This week | 3 packs 24 mm electrodes + BB830 breadboard (items 5, 7) + TRS cable (item 3) if you don't own one | Core (same order as the soldering kit) / Jaycar | $62 + cable |
+| (in Mouser order above) | 2x ESP32-S3-DevKitC-1 (item 6) | Mouser AU | included above |
 | Christmas | Soldering kit, see `tools-soldering.md` | Core | ~$170 |
-| Early Jan | Channel 2: MyoWare + Link Shield + TRS cable | Little Bird | $120 |
+| Early Jan | Channel 2: MyoWare + Link Shield (+ TRS cable) | Mouser AU | ~$90 |
 
 Channel 2 can wait because the 31 Jan gripper demo only uses channel 1. Servos, battery, e-stop and fuse are planned in the timeline thread (PR #1).
 
@@ -32,10 +32,10 @@ Channel 2 can wait because the 31 Jan gripper demo only uses channel 1. Servos, 
 
 | # | Part | Qty | Price each | Link | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | MyoWare 2.0 Muscle Sensor (SparkFun DEV-27924) | 1 or 2 | $84.50 | [Little Bird](https://littlebirdelectronics.com.au/products/myoware-2-muscle-sensor) | Page shows "available with lead time", 3 to 7 business days |
-| 2 | MyoWare 2.0 Link Shield (DEV-18425) | 1 per sensor | $29.65 | [Little Bird](https://littlebirdelectronics.com.au/products/myoware-2-0-link-shield) | TRS cable not included. Lead time 3 to 7 days |
-| 3 | 3.5 mm TRS-TRS audio cable, 1 m | 1 per sensor | $5.55 | [Little Bird](https://littlebirdelectronics.com.au/products/audio-cable-trs-1m) | Must be **TRS** (3-contact), not TS |
-| 4 | MyoWare 2.0 Arduino Shield (DEV-18426) | 1 | $25.10 | [Little Bird](https://littlebirdelectronics.com.au/products/myoware-2-0-arduino-shield) | Headers pre-soldered. Set jumper to 3.3 V |
+| 1 | MyoWare 2.0 Muscle Sensor (SparkFun DEV-27924) | 1 now, 1 in Jan | $62.28 ex GST (~$68.51 inc) | Mouser AU | 30 in stock, ships now (read 30 Nov, 22:35 AEDT). Was $84.50 at Little Bird |
+| 2 | MyoWare 2.0 Link Shield (DEV-18425) | 1 per sensor | $19.58 ex GST (~$21.54 inc) | Mouser AU | 140 in stock. TRS cable not included |
+| 3 | 3.5 mm stereo (TRS) aux cable, about 1 m | 1 per sensor | ~$5 to $10 | Jaycar, or one you already own | Must be **TRS** (3-contact, stereo), not TS (mono) |
+| 4 | MyoWare 2.0 Arduino Shield (DEV-18426) | 1 | $14.86 ex GST (~$16.35 inc) | Mouser AU | **0 in stock, backorder, 17 expected 16 Dec 2026.** Headers pre-soldered. Set jumper to 3.3 V |
 | 5 | Snap gel electrodes, **24 mm** (SparkFun SEN-12969) | 3 packs (30) | $16.70 / 10 | [Core Electronics](https://core-electronics.com.au/biomedical-sensor-pad-10-pack.html) | Size matters: the MyoWare snaps directly onto its electrodes, so they must be small enough to sit side by side at its fixed snap spacing. 24 mm is the size made for it. Large 40 x 35 mm hospital electrodes (3M Red Dot 2560, Ambu BlueSensor) only fit if you add a Cable Shield + 3-lead cable. Those are also mostly sold trade-only in AU; [Ambu Blue Sensor L 25-pack at Livingstone](https://www.livingstone.com.au/products/blusenelecl25-ambu-blue-sensor-l-ecg-electrodes-offset-connector-25-pack) (~$14.25) is a retail option for later. Skip the unbranded DFRobot pack |
 | 6 | ESP32-S3-DevKitC-1 (genuine Espressif), **N32R16V** | 1 (2 recommended) | $23.04 ex GST (~$25.35 inc) | [Mouser AU](https://au.mouser.com/en/ProductDetail/Espressif-Systems/ESP32-S3-DevKitC-1-N32R16V?qs=sGAEpiMZZMuqBwn8WqcFUjg%252BG1hlSMIPUGewkPJHszNyq9bx1LC3fw%3D%3D) | 619 in stock on 30 Nov; Core and Little Bird were all out of stock. Real Espressif board, cheaper than the Adafruit/DFRobot-branded resellers ($36 to $56). Free shipping over $60, so 2 boards (one spare / test rig) plus anything else gets you there. Note: this variant uses the WROOM-2 module, so GPIO35-37 are reserved for its memory; irrelevant for us (EMG uses ADC1 on GPIO1-10) |
 | 7 | [BusBoard BB830 breadboard](https://core-electronics.com.au/catalog/product/view/sku/CE07065) (metal backing) + mixed jumper wires (M-M, M-F, F-F), USB-C data cable | 1 lot | $11.64 + ~$10 | Core / Jaycar | Quality breadboard is worth it: loose contacts in cheap boards show up as spikes in EMG. Jumpers: shield and DevKit both have male pins. Check the USB cable carries data |
@@ -49,7 +49,7 @@ Updated 30 Nov 2026 (evening): ESP32 source moved to Mouser (genuine Espressif, 
 
 **Update 30 Nov 2026 (D-010): buy channel 1 now, channel 2 in the first days of January.** The gripper demo only needs channel 1, and the second channel is checked in Phase 2 (January). Ordering it in early January spreads the cost, but the shops are slow over the new year, so order on the first working day.
 
-Original note: the plan's "cheaper start, about A$130" figure didn't include the Link Shield, Arduino Shield and cable, which you need to get the signal to an ESP32 without soldering. The recommendation was to **buy 1 channel now** and the second MyoWare + Link Shield + cable in January (Phase 1 weeks 5 to 6), once you've confirmed the signal chain works. Both shops are in Sydney, so one order from each (or everything from Little Bird if the ESP32 is in stock there) keeps shipping down.
+Original note: the plan's "cheaper start, about A$130" figure didn't include the Link Shield, Arduino Shield and cable, which you need to get the signal to an ESP32 without soldering. The recommendation was to **buy 1 channel now** and the second MyoWare + Link Shield + cable in January (Phase 1 weeks 5 to 6), once you've confirmed the signal chain works. (Sensing parts later moved from Little Bird to Mouser AU on 30 Nov: cheaper, and one order with free shipping.)
 
 ## Things to check before you pay
 
