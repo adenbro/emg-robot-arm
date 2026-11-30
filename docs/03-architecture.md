@@ -45,15 +45,14 @@ flowchart LR
     DSP -. "stream" .-> PC
 
     subgraph PWR["Power (battery only, R-11)"]
-        BAT["2S Li-ion pack"]
+        BAT["6 V NiMH servo pack (5 cell)"]
         FUSE["Fuse"]
         ESTOP["Latching e-stop<br/>(hardware, cuts servo power)"]
-        BUCKS["Buck: servo rail"]
-        BUCKL["Logic / EMG rail<br/>(separate, quiet)"]
+                BUCKL["Logic / EMG rail<br/>(ESP32 regulator, separate from servo pack)"]
     end
 
-    BAT --> FUSE --> ESTOP --> BUCKS -. "servo power" .-> ACT
-    FUSE --> BUCKL -. "3.3 V" .-> MCU
+    BAT --> FUSE --> ESTOP -. "servo power, 6 to 7.2 V" .-> ACT
+    LAP["Laptop USB (on battery)"] --> BUCKL -. "3.3 V" .-> MCU
     BUCKL -. "3.3 V" .-> SENSE
 ```
 
@@ -74,8 +73,8 @@ Key points the diagram has to make obvious (an interviewer will look for these):
 | IF-04 | Servos | ESP32 | Position, load, temperature | same bus | polled | Used for R-08, R-13, H-06 |
 | IF-05 | ESP32 | LEDs / buzzer | Selected joint, state | GPIO | event | R-05 |
 | IF-06 | ESP32 | Laptop | Logged EMG + commands | USB serial | 1 kHz raw | Laptop on battery whenever electrodes are on |
-| IF-07 | Battery | Servo rail | Power | ~6 to 7.4 V *(check servo rating)* | | Through fuse and e-stop |
-| IF-08 | Battery | Logic/EMG rail | Power | 3.3 V / 5 V | | Separate converter from servo rail |
+| IF-07 | 6 V NiMH pack | Servo rail | Power | 6 to about 7.2 V (STS3215 rated 6 to 7.4 V), no converter (D-012) | | Through 5 A breaker and e-stop |
+| IF-08 | Laptop USB (laptop on battery) | Logic/EMG rail | Power | 5 V in, 3.3 V from the ESP32 regulator | | Separate from the servo pack (D-012). Revisit for a standalone demo |
 
 ## Latency budget (to fill in; drives R-02 < 250 ms)
 
@@ -90,5 +89,5 @@ Key points the diagram has to make obvious (an interviewer will look for these):
 ## Open questions
 
 - MyoWare ENV vs own envelope from RAW: which feeds the controller in v1.0?
-- Servo voltage: STS3215 comes in 7.4 V and 12 V versions. Pick before choosing the battery.
-- Where does the e-stop sit relative to the fuse, and is it rated for the stall current of 4 servos?
+- ~~Servo voltage~~ Resolved by D-012: 6 to 7.4 V STS3215 on a 6 V NiMH pack.
+- Where does the e-stop sit relative to the fuse, and is it rated for the stall current of 4 servos? (Jaycar SP0786 lists 6 A AC only, no DC rating: check by test, T-10.)
