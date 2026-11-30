@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# Downloaded datasets (large, re-downloadable)
+analysis/data/
+analysis/figures/
+# PlatformIO / Arduino
+.pio/
+build/
+# CAD temp/lock files
+~$*
+*.SLDPRT.bak
+# OS
+.DS_Store
+Thumbs.db
