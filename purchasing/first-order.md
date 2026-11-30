@@ -24,7 +24,7 @@ electrodes -> MyoWare 2.0 sensor -> Link Shield -> 3.5 mm TRS cable -> Arduino S
 | 4 | MyoWare 2.0 Arduino Shield (DEV-18426) | 1 | $25.10 | [Little Bird](https://littlebirdelectronics.com.au/products/myoware-2-0-arduino-shield) | Headers pre-soldered. Set jumper to 3.3 V |
 | 5 | Snap gel electrodes | 30+ to start | $16.70 / 10 (24 mm, latex-free gel) | [Core Electronics](https://core-electronics.com.au/biomedical-sensor-pad-10-pack.html) | In stock at Core. Cheaper alternative: [DFRobot 12-pack, $7.00](https://littlebirdelectronics.com.au/products/disposable-ecg-electrodes-pack) at Little Bird (size not stated) |
 | 6 | ESP32-S3-DevKitC-1 (N8R8: 8 MB flash, 8 MB PSRAM) | 1 | $45.20 | [Core Electronics](https://core-electronics.com.au/esp32-s3-devkitc-1-n8r8-esp32-s3-wroom-1-8mb-flash-8mb-psram.html) | **Out of stock at Core on 30 Nov.** Alternatives: [N8 (no PSRAM)](https://core-electronics.com.au/esp32-s3-devkitc-1-n8-esp32-s3-wroom-1-dev-board-8mb-flash.html), or the [Little Bird listing](https://littlebirdelectronics.com.au/products/esp32-s3-devkitc-1-development-board). PSRAM is nice but not needed for v1.0 |
-| 7 | Breadboard + male-female and male-male jumper wires, USB-C data cable | 1 lot | ~$15 | any | Check the USB cable carries data, not charge only (a known gotcha in the Winter Soldier troubleshooting table) |
+| 7 | Breadboard + mixed jumper wires (M-M, M-F and F-F: shield and DevKit both have male pins), USB-C data cable | 1 lot | ~$15 | any | Check the USB cable carries data, not charge only (a known gotcha in the Winter Soldier troubleshooting table) |
 
 ### Totals (approx., before shipping)
 
