@@ -50,7 +50,7 @@ Pulled forward from June to 31 March 2027 at about 15 h/week Dec to Feb and abou
 
 | Dates | Work | Gate |
 | --- | --- | --- |
-| 30 Nov to 6 Dec | Phase 0: prior art, requirements v0.1, block diagram. Order channel 1 sensing parts, 2 ESP32s, and the gripper's actuator and power parts (1 servo, bus adapter, battery, buck, fuse, e-stop) this week, before the 21 Dec Australia Post interstate cut-off. Order the second channel and remaining 3 servos in the first days of January | Requirements v0.1 and block diagram committed |
+| 30 Nov to 6 Dec | Phase 0: prior art, requirements v0.1, block diagram. Order channel 1 sensing parts, 2 ESP32s, and the gripper's actuator and power parts (1 servo, bus adapter, 6 V NiMH pack, charger, breaker, e-stop; D-012) this week, before the 21 Dec Australia Post interstate cut-off. Order the second channel and remaining 3 servos in the first days of January | Requirements v0.1 and block diagram committed |
 | 7 Dec to 10 Jan | Phase 1: clean EMG signal on channel 1 (start on the Analog Discovery 2 before the ESP32 arrives), calibration. Gripper and arm CAD (geometry, torque calcs) run in parallel. Christmas week is light | T-01, T-02 on channel 1 |
 | 11 to 31 Jan | Phase 2: EMG gripper. E-stop and battery fuse wired **before the first powered servo test with electrodes on** (D-011). Second channel added and checked | T-04, T-09, T-10 (gripper demo, first public post); T-01, T-02 on channel 2 |
 | 1 to 28 Feb | Phases 3 and 4 merged: arm assembly, proportional control, mode switch, lost-signal, watchdog, stall, joint limits | T-05, T-06, T-07, T-11, T-13, T-14 |

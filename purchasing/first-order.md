@@ -61,19 +61,25 @@ Original note: the plan's "cheaper start, about A$130" figure didn't include the
 
 The original plan bought these in February. Under the 31 March plan they are split so the spend is spread out:
 
-- **This week (first days of December):** what the 31 January gripper needs. That's 1 servo, the bus adapter, battery, buck converter, fuse and e-stop. They need to arrive before the Australia Post interstate Parcel Post cut-off on 21 December ([SBS, 8 Oct 2026](https://www.sbs.com.au/news/article/australia-post-christmas-cut-off-dates-2026/54hwr4304)), so the e-stop and fuse can be wired and tested before the first powered servo test (D-011).
+- **This week (first days of December):** what the 31 January gripper needs. That's 1 servo, the bus adapter, 6 V NiMH pack, charger, breaker and e-stop (D-012). They need to arrive before the Australia Post interstate Parcel Post cut-off on 21 December ([SBS, 8 Oct 2026](https://www.sbs.com.au/news/article/australia-post-christmas-cut-off-dates-2026/54hwr4304)), so the e-stop and fuse can be wired and tested before the first powered servo test (D-011).
 - **First days of January:** the remaining 3 servos, for arm assembly starting 1 February. Core showed a lead time (dispatch 10 to 16 Dec when ordered 30 Nov), so check stock on 2 January. If it's not in stock by then, order immediately and print the arm parts while waiting.
 
 All 4 servos don't need to be ordered now. CAD can use Feetech's published STEP model for fit, and the only risk of waiting is a stock-out in January.
 
-| Part | Qty | Price each | Link | Notes |
+Checked on Core and Jaycar pages on 30 Nov 2026 (evening). AUD inc GST.
+
+| Part | Qty | Price | Link | Notes |
 | --- | --- | --- | --- | --- |
-| Feetech STS3215 smart servo (6 to 7.4 V version) | 1 now, 3 in January | $33.55 | [Core Electronics](https://core-electronics.com.au/feetech-sts3215-smart-servo.html) | Read 30 Nov: "available with a lead time, dispatch Dec 10 to 16". 1 now = $33.55, the other 3 = about $101. Optional spare later. |
-| Serial bus servo adapter board | 1 | not yet checked | | Core's servo page doesn't name one. Confirm it suits STS (TTL) servos and 3.3 V logic. |
-| 2S battery pack (fused output), buck converter for the servo rail, inline fuse | 1 lot | not yet checked | Jaycar / Core | **2S Li-ion is 8.4 V when full, above the STS3215's 7.4 V max.** The servo rail must go through the buck (set about 6.5 to 7 V) and be rated for 4 servos stalling at once (check the STS3215 stall current on the datasheet). |
-| Latching e-stop, rated for servo current | 1 | not yet checked | Jaycar | Wired first (D-011). |
-| LEDs, buzzer, connectors, heat-shrink | 1 lot | ~$20 to $30 | any | |
+| Feetech STS3215 smart servo (6 to 7.4 V) | 1 now, 3 in January | $33.55 each | [Core](https://core-electronics.com.au/feetech-sts3215-smart-servo.html) | Lead time: dispatch 10 to 16 Dec when read on 30 Nov |
+| Waveshare Serial Bus Servo Driver Board (WS-25514) | 1 | $7.75 | [Core](https://core-electronics.com.au/serial-bus-servo-driver-board.html) | In stock. For ST/SC series servos, UART or USB-C. The "9 to 12.6 V" input on the page is for the 12 V servos: feed it the servo pack voltage. Check the UART logic level against the Waveshare wiki before wiring to the ESP32 |
+| Pololu 6 V 2200 mAh NiMH pack, 3+2 AA cells (POLOLU-2224) | 1 | $41.25 | [Core](https://core-electronics.com.au/rechargeable-nimh-battery-pack-6-0-v-2200-mah-3-2-aa-cells-jr-connector.html) | D-012. Dispatch 4 to 7 Dec. JR plug: cut it off and fit a proper connector once the soldering kit arrives. The 5x1 flat version is $53.10 |
+| SkyRC iMax B6 V2 charger (CE09341) | 1 | $54.60 | [Core](https://core-electronics.com.au/skyrc-imax-b6-battery-charger.html) | In stock. Needs an 11 to 18 V DC supply (not included). An old 12 V 2 A plug pack works at a 1 A charge rate. Can wait until late December, since the pack only needs charging before the first powered test. Never charge unattended (H-06) |
+| 5 A panel-mount resettable circuit breaker (AS5505) | 1 | $10.95 | [Core](https://core-electronics.com.au/5a-panel-mount-circuit-breaker-resettable-fuse.html) | The "fuse" in the power path. Cheaper option: [blade fuse holder $4.30](https://core-electronics.com.au/standard-duty-30a-blade-fuse-holder.html) plus a 5 A blade fuse from an auto shop (Core only stocks 15 A and up, too big) |
+| Jaycar latching emergency stop switch (SP0786) | 1 | $17.50 | [Jaycar](https://www.jaycar.com.au/latching-emergency-stop-switch/p/SP0786) | Push to latch, twist to release. One NC + one NO contact, 6 A AC rating, no DC rating listed (fine at 6 V and a few amps, but T-10 confirms it). Pick it up at the Geelong store. Avoid Core's DFRobot one: its page doesn't say it latches |
+| LEDs, buzzer, connectors, heat-shrink | 1 lot | ~$20 to $30 | any | Can wait until January |
+
+**Tonight's total (excluding the servo, already in the Core order):** about $114 at Core (board, pack, charger, breaker) plus $17.50 at Jaycar, so about **$132**. Deferring the charger to late December takes it down to about $77 now. No buck converter is needed (D-012).
 
 Cheaper option (unchanged from D-005): MG996R + PCA9685 at about half the servo cost, but no load feedback, so grip force (T-09) would need an FSR.
 
-You will need a soldering iron or crimp tool for the battery, fuse and e-stop wiring by January.
+You will need the soldering kit for the battery, breaker and e-stop wiring by January.
