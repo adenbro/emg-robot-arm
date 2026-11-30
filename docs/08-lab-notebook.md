@@ -37,3 +37,11 @@ Did: Compared three compressed schedules and chose the one finishing 31 March 20
 Result / data: README roadmap, D-010, D-011.
 What failed or surprised me: (fill in)
 Next: Place both orders this week (sensors + ESP32, then servos + power + e-stop).
+
+## 2026-11-30  (end of day status, drafted by Claude)
+Where things stand:
+- Repo scaffold done: requirements/trace and risk spreadsheets, prior-art drafts (2 of 6), architecture, decision log D-001..D-012, `analysis/emg_starter.py`.
+- Timeline merged (PR #1): v1.0 by 31 Mar 2027, gripper demo by 31 Jan, own EMG board in v1.1.
+- Parts: compatibility checked against manufacturer docs (`purchasing/compatibility-check.md`). Sensing + soldering orders to be placed 1 Dec. Two things to remember: run the Arduino Shield's sensors at 3.3 V (ESP32 3V3 to the shield's 5V pin until the iron arrives, check the ring reads ~3.3 V), and get a USB-C to Micro-B data cable if the DevKit has Micro-USB. Arduino Shield backordered to ~16 Dec.
+- Power/servo order due ~10 Dec (reminder set). Bench-check the Waveshare board at 6 V before any servo connects (D-012).
+Next (no parts needed): run the starter script, draw the block diagram in draw.io, rewrite prior art in my own words, go through the spreadsheet review notes, start gripper CAD.
