@@ -47,9 +47,9 @@ Channel 2 can wait because the 31 Jan gripper demo only uses channel 1. Servos, 
 
 Updated 30 Nov 2026 (evening): ESP32 source moved to Mouser (genuine Espressif, in stock), BB830 breadboard added, electrode size constraint added.
 
-**Update 30 Nov 2026 (D-010): buy 2 channels now.** With Phase 1 now ending 10 January, the second channel is needed in late December, when shipping is slow and shops close. Ordering both now costs about $120 more up front.
+**Update 30 Nov 2026 (D-010): buy channel 1 now, channel 2 in the first days of January.** The gripper demo only needs channel 1, and the second channel is checked in Phase 2 (January). Ordering it in early January spreads the cost, but the shops are slow over the new year, so order on the first working day.
 
-Original note (superseded): the plan's "cheaper start, about A$130" figure didn't include the Link Shield, Arduino Shield and cable, which you need to get the signal to an ESP32 without soldering. My recommendation was to **buy 1 channel now** and the second MyoWare + Link Shield + cable in January (Phase 1 weeks 5 to 6), once you've confirmed the signal chain works. Both shops are in Sydney, so one order from each (or everything from Little Bird if the ESP32 is in stock there) keeps shipping down.
+Original note: the plan's "cheaper start, about A$130" figure didn't include the Link Shield, Arduino Shield and cable, which you need to get the signal to an ESP32 without soldering. The recommendation was to **buy 1 channel now** and the second MyoWare + Link Shield + cable in January (Phase 1 weeks 5 to 6), once you've confirmed the signal chain works. Both shops are in Sydney, so one order from each (or everything from Little Bird if the ESP32 is in stock there) keeps shipping down.
 
 ## Things to check before you pay
 
@@ -57,13 +57,18 @@ Original note (superseded): the plan's "cheaper start, about A$130" figure didn'
 - Whether the DevKit ships with headers soldered (not stated on the page). If not, you'll need a soldering iron or a board with headers already fitted. The plan says no soldering in week 1, so prefer one with headers.
 - Electrodes are not medical devices (the Core page says so). Fine for a desk demonstrator; it's another reason the README says "not a prosthesis".
 
-## Second order: actuators and power (now this week, D-010)
+## Second order: actuators and power (staged, D-010)
 
-Previously planned for February. Under the compressed timeline, order these in the first week of December, so they arrive before the Australia Post interstate Parcel Post cut-off on 21 December ([SBS, 8 Oct 2026](https://www.sbs.com.au/news/article/australia-post-christmas-cut-off-dates-2026/54hwr4304)).
+The original plan bought these in February. Under the 31 March plan they are split so the spend is spread out:
+
+- **This week (first days of December):** what the 31 January gripper needs. That's 1 servo, the bus adapter, battery, buck converter, fuse and e-stop. They need to arrive before the Australia Post interstate Parcel Post cut-off on 21 December ([SBS, 8 Oct 2026](https://www.sbs.com.au/news/article/australia-post-christmas-cut-off-dates-2026/54hwr4304)), so the e-stop and fuse can be wired and tested before the first powered servo test (D-011).
+- **First days of January:** the remaining 3 servos, for arm assembly starting 1 February. Core showed a lead time (dispatch 10 to 16 Dec when ordered 30 Nov), so check stock on 2 January. If it's not in stock by then, order immediately and print the arm parts while waiting.
+
+All 4 servos don't need to be ordered now. CAD can use Feetech's published STEP model for fit, and the only risk of waiting is a stock-out in January.
 
 | Part | Qty | Price each | Link | Notes |
 | --- | --- | --- | --- | --- |
-| Feetech STS3215 smart servo (6 to 7.4 V version) | 4 (5 with a spare) | $33.55 | [Core Electronics](https://core-electronics.com.au/feetech-sts3215-smart-servo.html) | Read 30 Nov: "available with a lead time, dispatch Dec 10 to 16". 4 = about $134. A spare is worth it, since a servo failure in February would stall the schedule. |
+| Feetech STS3215 smart servo (6 to 7.4 V version) | 1 now, 3 in January | $33.55 | [Core Electronics](https://core-electronics.com.au/feetech-sts3215-smart-servo.html) | Read 30 Nov: "available with a lead time, dispatch Dec 10 to 16". 1 now = $33.55, the other 3 = about $101. Optional spare later. |
 | Serial bus servo adapter board | 1 | not yet checked | | Core's servo page doesn't name one. Confirm it suits STS (TTL) servos and 3.3 V logic. |
 | 2S battery pack (fused output), buck converter for the servo rail, inline fuse | 1 lot | not yet checked | Jaycar / Core | **2S Li-ion is 8.4 V when full, above the STS3215's 7.4 V max.** The servo rail must go through the buck (set about 6.5 to 7 V) and be rated for 4 servos stalling at once (check the STS3215 stall current on the datasheet). |
 | Latching e-stop, rated for servo current | 1 | not yet checked | Jaycar | Wired first (D-011). |
