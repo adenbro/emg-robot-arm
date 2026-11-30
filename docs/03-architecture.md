@@ -48,7 +48,7 @@ flowchart LR
         BAT["6 V NiMH servo pack (5 cell)"]
         FUSE["Fuse"]
         ESTOP["Latching e-stop<br/>(hardware, cuts servo power)"]
-                BUCKL["Logic / EMG rail<br/>(ESP32 regulator, separate from servo pack)"]
+        BUCKL["Logic / EMG rail<br/>(ESP32 regulator, separate from servo pack)"]
     end
 
     BAT --> FUSE --> ESTOP -. "servo power, 6 to 7.2 V" .-> ACT
