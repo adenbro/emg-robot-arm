@@ -61,7 +61,7 @@ Original note: the plan's "cheaper start, about A$130" figure didn't include the
 
 The original plan bought these in February. Under the 31 March plan they are split so the spend is spread out:
 
-- **This week (first days of December):** what the 31 January gripper needs. That's 1 servo, the bus adapter, 6 V NiMH pack, charger, breaker and e-stop (D-012). They need to arrive before the Australia Post interstate Parcel Post cut-off on 21 December ([SBS, 8 Oct 2026](https://www.sbs.com.au/news/article/australia-post-christmas-cut-off-dates-2026/54hwr4304)), so the e-stop and fuse can be wired and tested before the first powered servo test (D-011).
+- **1 servo this week (it has a lead time), the rest by 10 December:** what the 31 January gripper needs. That's the servo, the bus adapter, 6 V NiMH pack, charger, breaker and e-stop (D-012). They need to arrive before the Australia Post interstate Parcel Post cut-off on 21 December ([SBS, 8 Oct 2026](https://www.sbs.com.au/news/article/australia-post-christmas-cut-off-dates-2026/54hwr4304)), so the e-stop and fuse can be wired and tested before the first powered servo test (D-011).
 - **First days of January:** the remaining 3 servos, for arm assembly starting 1 February. Core showed a lead time (dispatch 10 to 16 Dec when ordered 30 Nov), so check stock on 2 January. If it's not in stock by then, order immediately and print the arm parts while waiting.
 
 All 4 servos don't need to be ordered now. CAD can use Feetech's published STEP model for fit, and the only risk of waiting is a stock-out in January.
@@ -78,7 +78,7 @@ Checked on Core and Jaycar pages on 30 Nov 2026 (evening). AUD inc GST.
 | Jaycar latching emergency stop switch (SP0786) | 1 | $17.50 | [Jaycar](https://www.jaycar.com.au/latching-emergency-stop-switch/p/SP0786) | Push to latch, twist to release. One NC + one NO contact, 6 A AC rating, no DC rating listed. DC is harder on contacts than AC, but at 6 to 7 V and under 5 A (the breaker limit) arcing is minimal. T-10 confirms it, and inspect the contacts after the stall test. Pick it up at the Geelong store. Avoid Core's DFRobot one: its page doesn't say it latches |
 | LEDs, buzzer, connectors, heat-shrink | 1 lot | ~$20 to $30 | any | Can wait until January |
 
-**Tonight's total (excluding the servo, already in the Core order):** about $114 at Core (board, pack, charger, breaker) plus $17.50 at Jaycar, so about **$132**. Deferring the charger to late December takes it down to about $77 now. No buck converter is needed (D-012).
+**Power order total, by 10 Dec (excluding the servo, already in tonight's Core order):** about $114 at Core (board, pack, charger, breaker) plus $17.50 at Jaycar, so about **$132**. Deferring the charger to late December takes it down to about $77 now. No buck converter is needed (D-012).
 
 Cheaper option (unchanged from D-005): MG996R + PCA9685 at about half the servo cost, but no load feedback, so grip force (T-09) would need an FSR.
 

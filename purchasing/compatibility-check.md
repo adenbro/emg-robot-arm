@@ -34,3 +34,5 @@ Not covered by any SparkFun document: the RAW sampling rate (the sensor's band i
 | SkyRC iMax B6 V2 | **Incomplete** | Needs an 11-18 V DC supply, **not included** (Core sells a 12 V 5 A one separately). The page doesn't state 5-cell NiMH, though NiMH is supported. |
 
 These go to the timeline/power plan before the 10 Dec order. Options to weigh then: a 7.4 V setup within the board's "5-8.4 V" note, a different bus adapter rated for 6 V, or Waveshare's own buck adapter.
+
+**Follow-up (30 Nov, timeline thread):** parts kept. D-012 now requires a bench check of the bus board at 6 V (power-up, UART, TX logic level on the AD2) before any servo is connected, with a 6 V-rated adapter as the fallback. Connector, breaker, e-stop and charger notes are in `first-order.md`.
