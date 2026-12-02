@@ -56,7 +56,7 @@ v1.0 by 31 March 2027 at about 15 h/week Dec to Feb and about 8 h/week in March.
 
 | Dates | Work | Gate |
 | --- | --- | --- |
-| 30 Nov to 6 Dec | Phase 0: prior art, requirements v0.1, block diagram. Order channel 1 sensing parts, the ESP32 and 1 servo this week. Order the power parts (bus adapter, 6 V NiMH pack, charger, breaker, e-stop; D-012) by about 14 Dec, before the 21 Dec Australia Post interstate cut-off | Requirements v0.1 and block diagram committed |
+| 30 Nov to 6 Dec | Phase 0: prior art, requirements v0.1, block diagram. Order channel 1 sensing parts and the ESP32 this week (ordered 2 Dec). Order the power parts and servo 1 (bus adapter, 6 V NiMH pack, charger, breaker, e-stop; D-012) by about 14 Dec, before the 21 Dec Australia Post interstate cut-off | Requirements v0.1 and block diagram committed |
 | 7 to 20 Dec | Phase 0.5 (new, beside Phase 1): run public multi-channel finger EMG datasets through Python to see how accuracy grows with channel count | v2 channel count chosen |
 | 7 Dec to 10 Jan | Phase 1: clean EMG signal on channel 1 (on the Analog Discovery 2 before the ESP32 arrives), calibration. Forearm, tendon and hand CAD in parallel, checked with Feetech's servo model. Christmas week is light | T-01, T-02 on channel 1 |
 | 11 to 31 Jan | Phase 2: EMG hand open and close. E-stop and battery fuse wired **before the first powered servo test with electrodes on** (D-011). Second channel and the other 5 servos added | T-04, T-09, T-10 (grip demo, first public post); T-01, T-02 on channel 2 |
