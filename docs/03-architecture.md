@@ -28,8 +28,11 @@ flowchart LR
 
     subgraph ACT["Forearm and hand (servos in forearm, tendons to fingers)"]
         S1["STS3215 wrist rotation"]
-        S2["STS3215 four fingers"]
-        S3["STS3215 thumb"]
+        S2["STS3215 thumb"]
+        S3["STS3215 index"]
+        S4["STS3215 middle"]
+        S5["STS3215 ring"]
+        S6["STS3215 little"]
     end
 
     UI["Status LEDs (mode, grip)<br/>buzzer, haptic motor"]
@@ -38,8 +41,8 @@ flowchart LR
     E1 --> M1 --> ADC
     E2 --> M2 --> ADC
     ADC --> DSP --> SM --> SAFE --> BUS
-    BUS -- "commands" --> S1 & S2 & S3
-    S1 & S2 & S3 -- "position + load feedback" --> SAFE
+    BUS -- "commands" --> S1 & S2 & S3 & S4 & S5 & S6
+    S1 & S2 & S3 & S4 & S5 & S6 -- "position + load feedback" --> SAFE
     SM --> UI
     DSP -. "stream" .-> PC
 
@@ -87,7 +90,7 @@ Key points the diagram has to make obvious (an interviewer will look for these):
 
 ## v2 path
 
-v2 swaps the hand for a 5-finger tendon hand on the same forearm (about 5 to 6 servos on the same bus) and replaces the MyoWares with the v1.1 8-channel biopotential board on SPI to the ESP32. The firmware pipeline is N-channel from the start, so the only change is the input driver and the model.
+v2 keeps the same per-finger hand and replaces the MyoWares with the v1.1 8-channel biopotential board on SPI to the ESP32. The firmware pipeline is N-channel from the start, so the only change is the input driver and the model.
 
 ## Open questions
 
