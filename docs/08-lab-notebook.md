@@ -45,3 +45,10 @@ Where things stand:
 - Parts: compatibility checked against manufacturer docs (`purchasing/compatibility-check.md`). Sensing + soldering orders to be placed 1 Dec. Two things to remember: run the Arduino Shield's sensors at 3.3 V (ESP32 3V3 to the shield's 5V pin until the iron arrives, check the ring reads ~3.3 V), and get a USB-C to Micro-B data cable if the DevKit has Micro-USB. Arduino Shield backordered to ~16 Dec.
 - Power/servo order due ~10 Dec (reminder set). Bench-check the Waveshare board at 6 V before any servo connects (D-012).
 Next (no parts needed): run the starter script, draw the block diagram in draw.io, rewrite prior art in my own words, go through the spreadsheet review notes, start gripper CAD.
+
+## 2026-12-02  AD2 bench check
+Goal: confirm the Analog Discovery 2 works before buying parts.
+Did: Installed WaveForms 3.25.1 (arm64) on the MacBook. Looped W1 to scope 1+ (and 1- to ground) with a male-to-male jumper, then repeated on channel 2 (2+/2-). Measured V+ and V- supplies with a multimeter.
+Result / data: Both scope channels showed a clean 1 kHz, 1 V amplitude sine wave. Supplies read 3.31 V and -3.31 V at 3.3 V setting. AD2 runs on USB bus power only.
+What failed or surprised me: Wavegen needs its Enable box ticked before Run, or the scope shows a flat line. Flywire colours on my set do not match Digilent's standard, so identify pins by position on the case labels.
+Next: Place the sensing and soldering orders; run `analysis/emg_starter.py`; draw the block diagram.
