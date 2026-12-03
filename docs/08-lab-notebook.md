@@ -52,3 +52,10 @@ Did: Installed WaveForms 3.25.1 (arm64) on the MacBook. Looped W1 to scope 1+ (a
 Result / data: Both scope channels showed a clean 1 kHz, 1 V amplitude sine wave. Supplies read 3.31 V and -3.31 V at 3.3 V setting. AD2 runs on USB bus power only.
 What failed or surprised me: Wavegen needs its Enable box ticked before Run, or the scope shows a flat line. Flywire colours on my set do not match Digilent's standard, so identify pins by position on the case labels.
 Next: Place the sensing and soldering orders; run `analysis/emg_starter.py`; draw the block diagram.
+
+## 2026-12-02  (planning: forearm and hand)
+Goal: Decide what v1.0 and v2 are.
+Did: Compared the 4-axis desk arm with a forearm and hand. Chose the forearm and hand (D-013): v1.0 = wrist rotation and a tendon hand with a servo per finger (6 STS3215) on a desk stand; v2 = the same hand with about 8 EMG channels and a finger model. Looked at MG996R for size: same size class as the STS3215, no feedback, so kept the STS3215. Benchmark for v1.0's control scheme: the PSYONIC Ability Hand (MKBHD review). Reworded requirements, tests and hazards for the hand; IDs unchanged.
+Result / data: D-013, README goal and roadmap, architecture v0.2, plan doc "EMG Forearm and Hand: v1 to v2 Plan".
+What failed or surprised me: I had pictured a forearm and hand all along; the written plan said desk arm. Check the picture in my head against the plan earlier next time.
+Next: Phase 0.5 finger study on public data; forearm CAD with the servo STEP model; power order by 14 Dec.
