@@ -55,6 +55,20 @@ Source: <https://github.com/SuryaUT/EMG-Winter-Soldier-Arm>. MIT licence (code).
 ## 6. Bionicohand *(to write)*
 <https://pmc.ncbi.nlm.nih.gov/articles/PMC13262461/>
 
+## 7. "This is how I built my first robotic arm" (pathofseb, YouTube) *(to write)*
+<https://www.youtube.com/watch?v=nvjS9Gn239g>
+
+Noted 2 Dec 2026. Tendon hand: fishing line closes each finger, elastic bands open it. SG90 servos on the fingers and an MG996R for the wrist, external supply, and MediaPipe hand tracking mirrors the user's hand. The same mechanism as mine, but camera-controlled and with no servo feedback.
+
+**Ideas to check when writing this up.** Elastic return and line routing. MediaPipe landmarks as the label source for v2. The SG90's small size shows the fit problem with 6 STS3215s. If they don't fit, the fallback is a micro servo with feedback (e.g. Feetech SCS0009, not yet verified), not SG90s.
+
+## 8. "Stopping my robotic hand from falling apart" (Will Cogley, YouTube) *(to write)*
+<https://www.youtube.com/watch?v=UZS-Y5pxxi8>
+
+Noted 2 Dec 2026. Print-in-place finger pivots with single cones pop out under load. Double cones lock but need supports, so he trims the overhanging part of the double cone, which prints without supports and still locks.
+
+**Idea I'll use.** The trimmed double-cone pivot as one option in the Phase 1 finger-joint test (see README roadmap), against a plain hole with a separate pin. The finger CAD is my own design; this is credited as an influence.
+
 ---
 
 ## Summary: how my project differs *(fill in after all six)*
